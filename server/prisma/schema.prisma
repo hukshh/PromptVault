@@ -18,6 +18,7 @@ model User {
   prompts   Prompt[]
   likes     Like[]
   bookmarks Bookmark[]
+  comments  Comment[]
 
   @@map("users")
 }
@@ -47,6 +48,7 @@ model Prompt {
   likes       Like[]
   bookmarks   Bookmark[]
   promptTags  PromptTag[]
+  comments    Comment[]
 
   @@map("prompts")
 }
@@ -93,4 +95,17 @@ model PromptTag {
 
   @@unique([promptId, tagId])
   @@map("prompt_tags")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  comment   String   @db.Text
+  userId    Int      @map("user_id")
+  promptId  Int      @map("prompt_id")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt    Prompt   @relation(fields: [promptId], references: [id], onDelete: Cascade)
+
+  @@map("comments")
 }
