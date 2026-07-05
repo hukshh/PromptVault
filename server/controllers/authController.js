@@ -33,3 +33,15 @@ export const getProfile = asyncHandler(async (req, res) => {
     data: { user }
   });
 });
+
+export const updateProfile = asyncHandler(async (req, res) => {
+  const userId = req.user.id;
+  const { name, bio } = req.body;
+  const user = await authService.updateProfile(userId, { name, bio });
+
+  res.status(200).json({
+    success: true,
+    message: 'Profile updated successfully',
+    data: { user }
+  });
+});

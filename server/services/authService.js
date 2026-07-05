@@ -77,3 +77,16 @@ export const getUserById = async (id) => {
   const { password: _, ...safeUser } = user;
   return safeUser;
 };
+
+export const updateProfile = async (userId, data) => {
+  const updatedUser = await prisma.user.update({
+    where: { id: userId },
+    data: {
+      name: data.name,
+      bio: data.bio
+    }
+  });
+
+  const { password: _, ...safeUser } = updatedUser;
+  return safeUser;
+};
