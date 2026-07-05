@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Instantiate the Axios client pointing to the proxied backend /api route
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: '',
   headers: {
     'Content-Type': 'application/json',
   },
