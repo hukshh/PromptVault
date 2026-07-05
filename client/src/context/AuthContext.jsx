@@ -16,7 +16,7 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
-      const res = await api.get('/auth/profile');
+      const res = await api.get('/api/auth/profile');
       if (res.data && res.data.success) {
         setUser(res.data.data.user);
       } else {
@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     setLoading(true);
     try {
-      const res = await api.post('/auth/login', { email, password });
+      const res = await api.post('/api/auth/login', { email, password });
       if (res.data && res.data.success) {
         const { user: loggedUser, token } = res.data.data;
         localStorage.setItem('token', token);
@@ -69,7 +69,7 @@ export const AuthProvider = ({ children }) => {
   const register = async (name, email, password, bio) => {
     setLoading(true);
     try {
-      const res = await api.post('/auth/register', { name, email, password, bio });
+      const res = await api.post('/api/auth/register', { name, email, password, bio });
       if (res.data && res.data.success) {
         // Auto-login after registration by calling login helper
         return await login(email, password);
