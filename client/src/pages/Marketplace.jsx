@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import PageHeader from '../components/PageHeader';
 import PromptCard from '../components/PromptCard';
 import Pagination from '../components/Pagination';
@@ -39,8 +39,8 @@ export default function Marketplace() {
     const loadFilters = async () => {
       try {
         const [catRes, tagRes] = await Promise.all([
-          axios.get('/api/categories'),
-          axios.get('/api/tags')
+          api.get('/api/categories'),
+          api.get('/api/tags')
         ]);
         if (catRes.data.success) setCategories(catRes.data.data.categories);
         if (tagRes.data.success) setTags(tagRes.data.data.tags);
@@ -65,7 +65,7 @@ export default function Marketplace() {
         if (categoryFilter) params.categoryId = categoryFilter;
         if (tagFilter) params.tag = tagFilter;
 
-        const res = await axios.get('/api/prompts', { params });
+        const res = await api.get('/api/prompts', { params });
         if (res.data.success) {
           setPrompts(res.data.data.prompts);
           setTotalPrompts(res.data.data.total);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import useAuth from '../hooks/useAuth';
 import { useToast } from '../context/ToastContext';
 import PageHeader from '../components/PageHeader';
@@ -42,8 +42,8 @@ export default function PromptDetails() {
       setError(null);
       try {
         const [promptRes, commentRes] = await Promise.all([
-          axios.get(`/api/prompts/${id}`),
-          axios.get(`/api/prompts/${id}/comments`)
+          api.get(`/api/prompts/${id}`),
+          api.get(`/api/prompts/${id}/comments`)
         ]);
 
         if (promptRes.data.success) {
@@ -87,7 +87,7 @@ export default function PromptDetails() {
     }
 
     try {
-      const res = await axios.post(`/api/prompts/${id}/like`);
+      const res = await api.post(`/api/prompts/${id}/like`);
       if (res.data.success) {
         const isLikedNow = res.data.data.liked;
         setLiked(isLikedNow);
@@ -107,7 +107,7 @@ export default function PromptDetails() {
     }
 
     try {
-      const res = await axios.post(`/api/prompts/${id}/bookmark`);
+      const res = await api.post(`/api/prompts/${id}/bookmark`);
       if (res.data.success) {
         setBookmarked(res.data.data.bookmarked);
         addToast(res.data.message, 'success');
@@ -132,7 +132,7 @@ export default function PromptDetails() {
 
     setSubmittingComment(true);
     try {
-      const res = await axios.post(`/api/prompts/${id}/comments`, { comment: commentText.trim() });
+      const res = await api.post(`/api/prompts/${id}/comments`, { comment: commentText.trim() });
       if (res.data.success) {
         setComments((prev) => [res.data.data.comment, ...prev]);
         setCommentText('');
@@ -154,7 +154,7 @@ export default function PromptDetails() {
     if (!commentToDelete) return;
     setDeletingComment(true);
     try {
-      const res = await axios.delete(`/api/comments/${commentToDelete}`);
+      const res = await api.delete(`/api/comments/${commentToDelete}`);
       if (res.data.success) {
         setComments((prev) => prev.filter((c) => c.id !== commentToDelete));
         addToast('Comment deleted successfully.', 'success');

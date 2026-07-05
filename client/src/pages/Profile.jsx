@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import PageHeader from '../components/PageHeader';
 import Card from '../components/Card';
 import Spinner from '../components/Spinner';
@@ -17,7 +17,7 @@ export default function Profile() {
       setLoading(true);
       setError(null);
       try {
-        const res = await axios.get('/api/auth/profile');
+        const res = await api.get('/api/auth/profile');
         if (res.data.success) {
           setProfile(res.data.data.user);
         }

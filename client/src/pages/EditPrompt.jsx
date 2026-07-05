@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import PageHeader from '../components/PageHeader';
 import Card from '../components/Card';
 import Input from '../components/Input';
@@ -35,9 +35,9 @@ export default function EditPrompt() {
       setErrorMsg('');
       try {
         const [catRes, tagRes, promptRes] = await Promise.all([
-          axios.get('/api/categories'),
-          axios.get('/api/tags'),
-          axios.get(`/api/prompts/${id}`)
+          api.get('/api/categories'),
+          api.get('/api/tags'),
+          api.get(`/api/prompts/${id}`)
         ]);
 
         if (catRes.data.success) setCategories(catRes.data.data.categories);
@@ -110,7 +110,7 @@ export default function EditPrompt() {
         tagIds: selectedTagIds
       };
 
-      const res = await axios.put(`/api/prompts/${id}`, payload);
+      const res = await api.put(`/api/prompts/${id}`, payload);
       if (res.data.success) {
         addToast('Prompt updated successfully!', 'success');
         navigate(`/prompt/${id}`);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import Spinner from '../components/Spinner';
@@ -16,8 +16,8 @@ export default function Landing() {
     const loadLandingData = async () => {
       try {
         const [catRes, promptRes] = await Promise.all([
-          axios.get('/api/categories'),
-          axios.get('/api/prompts?limit=3')
+          api.get('/api/categories'),
+          api.get('/api/prompts?limit=3')
         ]);
         
         if (catRes.data && catRes.data.success) {

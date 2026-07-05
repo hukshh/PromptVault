@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import PageHeader from '../components/PageHeader';
 import Card from '../components/Card';
 import Input from '../components/Input';
@@ -30,8 +30,8 @@ export default function CreatePrompt() {
     const loadFormOptions = async () => {
       try {
         const [catRes, tagRes] = await Promise.all([
-          axios.get('/api/categories'),
-          axios.get('/api/tags')
+          api.get('/api/categories'),
+          api.get('/api/tags')
         ]);
         if (catRes.data.success) {
           setCategories(catRes.data.data.categories);
@@ -83,7 +83,7 @@ export default function CreatePrompt() {
         tagIds: selectedTagIds
       };
 
-      const res = await axios.post('/api/prompts', payload);
+      const res = await api.post('/api/prompts', payload);
       if (res.data.success) {
         addToast('Prompt published successfully!', 'success');
         navigate('/dashboard');

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import PageHeader from '../components/PageHeader';
 import Card from '../components/Card';
 import Input from '../components/Input';
@@ -45,7 +45,7 @@ export default function Settings() {
     }
 
     try {
-      const res = await axios.put('/api/auth/profile', {
+      const res = await api.put('/api/auth/profile', {
         name: form.name.trim(),
         bio: form.bio.trim(),
       });
